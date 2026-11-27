@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HomeWorth | Find the real worth of your home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1A1A17;--paper:#F4EEE1;--card:#FFFDF8;--line:#DDD3BE;--muted:#6B6556;--teal:#3A6B45;--tealbg:#E3EAD6;--amber:#C98A2B;--red:#B5473A;--green:#4C8A4F;--onacc:#fff;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#EFEBDD;--paper:#131510;--card:#1C1F18;--line:#34392D;--muted:#A19B8A;--teal:#8DBF7A;--tealbg:#26311F;--red:#E5766A;--green:#7FC47F;--onacc:#10200c;color-scheme:dark}}
+:root[data-theme="dark"]{--ink:#EFEBDD;--paper:#131510;--card:#1C1F18;--line:#34392D;--muted:#A19B8A;--teal:#8DBF7A;--tealbg:#26311F;--red:#E5766A;--green:#7FC47F;--onacc:#10200c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 "IBM Plex Sans",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0 0 .5rem}
+h1{font-size:clamp(1.9rem,5vw,3rem);font-weight:800}h2{font-size:1.5rem;font-weight:700}h3{font-size:1.1rem;font-weight:700}
+p{margin:.3rem 0 .8rem;max-width:70ch}.muted{color:var(--muted)}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);border-bottom:1px solid var(--line);z-index:9;display:flex;align-items:center;gap:1rem;padding:.6rem 1.2rem}
+.brand{font:800 1.15rem "Bricolage Grotesque",sans-serif;white-space:nowrap;color:var(--ink);text-decoration:none}
+nav{display:flex;gap:.25rem;overflow-x:auto;flex:1}
+nav a{padding:.45rem .8rem;border-radius:6px;color:var(--muted);text-decoration:none;font-weight:500;white-space:nowrap}
+nav a:hover{color:var(--ink)}nav a.on{background:var(--tealbg);color:var(--teal)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+main{max-width:1100px;margin:0 auto;padding:1.8rem 1.2rem 3rem}
+.page{display:none}.page.on{display:block}
+.grid{display:grid;gap:1.4rem;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.2rem}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.fields .full{grid-column:1/-1}
+label{display:block;font-size:.85rem;font-weight:500;color:var(--muted)}
+input,select{width:100%;margin-top:.2rem;padding:.55rem .6rem;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);font:inherit}
+input[type=checkbox]{width:auto;margin-right:.4rem}
+.chk{display:flex;align-items:center;color:var(--ink);padding-top:1.3rem}
+button,.btn{background:var(--teal);color:var(--onacc);border:0;border-radius:6px;padding:.65rem 1.1rem;font:600 1rem "IBM Plex Sans",sans-serif;cursor:pointer;text-decoration:none;display:inline-block}
+
+button.ghost{background:transparent;color:var(--teal);border:1px solid var(--teal)}
+.big{font:800 clamp(2rem,6vw,3.2rem)/1 "Bricolage Grotesque",sans-serif}
+.kv{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px solid var(--line)}.kv:last-child{border:0}
+.meter{position:relative;height:16px;background:var(--line);border-radius:8px;margin:2.4rem 0 2.2rem}
+.zone{position:absolute;top:0;bottom:0;background:var(--green);opacity:.45;border-radius:8px}
+.pin{position:absolute;top:-8px;width:4px;height:32px;border-radius:2px;transform:translateX(-2px)}
+.pin span{position:absolute;white-space:nowrap;font-size:.78rem;font-weight:600;left:50%;transform:translateX(-50%)}
+.verdict{border-left:6px solid var(--c,var(--teal));padding:.6rem .9rem;background:var(--paper);border-radius:0 8px 8px 0;margin:.8rem 0}
+.empty{color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:1.5rem;text-align:center}
+.bar{height:10px;background:var(--teal);border-radius:5px;min-width:2px}
+.arow{display:grid;grid-template-columns:150px 1fr 110px;gap:.8rem;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--line)}
+.arow small{display:block;color:var(--muted)}
+@media(max-width:600px){.arow{grid-template-columns:1fr 90px}.arow .bw{grid-column:1/-1;order:3}}
+.table{width:100%;border-collapse:collapse;font-size:.92rem}.table td,.table th{padding:.4rem .5rem;border-bottom:1px solid var(--line);text-align:left}
+pre{background:#0F1E27;color:#DCEBEA;padding:.9rem;border-radius:8px;overflow-x:auto;font-size:.8rem;line-height:1.45;margin:.5rem 0}
+.lib{display:grid;gap:1.2rem;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin:1rem 0 2rem;align-items:start}
+@media(max-width:800px){.lib{grid-template-columns:1fr}}
+img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+details{border-bottom:1px solid var(--line);padding:.8rem 0}summary{cursor:pointer;font-weight:600}
+.tag{display:inline-block;background:var(--tealbg);color:var(--teal);border-radius:20px;padding:.1rem .7rem;font-size:.8rem;font-weight:600}
+.who{font-size:.9rem;color:var(--muted);white-space:nowrap}
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:.5rem 0 .8rem}.tab{background:transparent;color:var(--teal);border:1px solid var(--teal);padding:.35rem .8rem;font-size:.88rem}.tab.on{background:var(--teal);color:var(--onacc)}
+.crow{display:grid;grid-template-columns:130px 1fr 52px;gap:.6rem;align-items:center;width:100%;background:transparent;color:var(--ink);border:1px solid transparent;border-radius:8px;padding:.35rem .4rem;text-align:left;font-weight:500;font-size:.9rem}
+.crow:hover{background:var(--tealbg)}.crow.on{border-color:var(--teal);background:var(--tealbg)}
+.hist{display:flex;align-items:flex-end;gap:2px;height:170px;margin-top:.6rem}.hist i{flex:1;background:var(--teal);opacity:.75;border-radius:3px 3px 0 0;min-height:2px}.hist i:hover{opacity:1;background:var(--amber)}
+.libs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;margin-bottom:1.2rem}.libs div{border-left:4px solid var(--teal);padding:.2rem .8rem}
+canvas{border-radius:8px;background:var(--paper)}
+
+/* Colourful HomeWorth introduction */
+#p-home{max-width:1120px;margin:0 auto}
+.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1.05fr .95fr;gap:1rem;align-items:center;min-height:440px;padding:clamp(1.5rem,5vw,3.8rem);border-radius:28px;background:linear-gradient(125deg,#152D3B 0%,#244F5A 52%,#387C78 100%);color:#fff;box-shadow:0 22px 55px #193a3a26}
+.hero-copy{position:relative;z-index:2}.eyebrow{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.16em;color:#E8B85E}.hero h1{font-size:clamp(2.6rem,5.5vw,4.8rem);letter-spacing:-.045em;margin:1rem 0}.hero h1 em{font-style:normal;color:#F5C66B}.hero-copy>p{max-width:480px;color:#E0ECE8;font-size:1.05rem}.hero-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin:1.5rem 0}.hero-btn{display:inline-flex;align-items:center;gap:1rem;padding:.85rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:700;transition:transform .2s,box-shadow .2s}.hero-btn:hover,.feature-card:hover{transform:translateY(-4px)}.hero-btn.primary{background:#F5C66B;color:#243B42}.hero-btn.secondary{border:1px solid #ffffff75;color:#fff;background:#ffffff12}.hero-note{font-size:.85rem;color:#D7E7E1}.pulse{display:inline-block;width:9px;height:9px;border-radius:50%;background:#F5C66B;margin-right:.45rem;box-shadow:0 0 0 5px #f5c66b25}
+.hero-art{height:330px;position:relative;isolation:isolate}.sun{position:absolute;width:125px;height:125px;border-radius:50%;background:#F4C66A;right:15%;top:8%;box-shadow:0 0 0 18px #f4c66a20}.cloud{position:absolute;width:85px;height:22px;border-radius:30px;background:#ffffff55;top:24%;left:8%}.cloud:before,.cloud:after{content:"";position:absolute;background:inherit;border-radius:50%;width:34px;height:34px;top:-15px;left:15px}.cloud:after{left:39px;width:26px;height:26px;top:-9px}.cloud-two{top:40%;left:70%;transform:scale(.65)}.hill{position:absolute;border-radius:50% 50% 0 0;bottom:0}.hill-back{height:160px;width:120%;left:-10%;background:#6B9A79}.hill-front{height:115px;width:120%;left:-8%;background:#B6C98A}
+.house{position:absolute;bottom:72px;z-index:2;filter:drop-shadow(0 8px 4px #173c3530)}.house-one{left:7%;transform:scale(.78)}.house-two{left:36%;bottom:92px;transform:scale(1.12)}.house-three{right:3%;transform:scale(.72)}.roof{width:125px;height:70px;background:#E57F5B;clip-path:polygon(50% 0,100% 100%,0 100%)}.house-two .roof{background:#E9B85F}.house-three .roof{background:#D98C9A}.building{position:relative;width:108px;height:95px;margin:auto;background:#F7E8C9;border-radius:4px 4px 0 0;display:flex;justify-content:space-evenly;padding-top:20px}.house-two .building{background:#F3D9A6}.house-three .building{background:#F4D9D4}.building i{width:21px;height:28px;background:#4D7C83;border:4px solid #fff3;border-radius:3px}.building b{position:absolute;bottom:0;width:24px;height:43px;background:#946B55;border-radius:8px 8px 0 0}.floating-note{position:absolute;z-index:4;background:#fff;color:#25434A;border-radius:14px;padding:.65rem .9rem;box-shadow:0 10px 28px #102d3440;font-weight:800}.floating-note span{font-size:.75rem;font-weight:600;margin-left:.3rem}.note-top{top:2%;left:4%;animation:float 4s ease-in-out infinite}.note-bottom{bottom:5%;right:0;animation:float 4s ease-in-out infinite reverse}@keyframes float{50%{transform:translateY(-9px)}}
+.intro-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;padding:1.5rem 1rem;margin:1rem 0 3rem;border-bottom:1px solid var(--line)}.intro-stats div{text-align:center;display:grid;gap:.15rem}.intro-stats strong{font:800 clamp(1.5rem,3vw,2.1rem) "Bricolage Grotesque";color:#397C78}.intro-stats span{font-size:.85rem;color:var(--muted)}
+.intro-heading{text-align:center;margin:2rem 0 1.3rem}.intro-heading h2,.intro-bottom h2{font-size:clamp(1.8rem,4vw,2.7rem);margin:.5rem 0}.intro-heading .eyebrow,.intro-bottom .eyebrow{color:#B77A2D}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.feature-card{min-height:270px;padding:1.4rem;border-radius:20px;text-decoration:none;color:#20343A;transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column;align-items:flex-start}.feature-card:hover{box-shadow:0 15px 35px #193a3a1c}.feature-a{background:#D9EDE5}.feature-b{background:#FBE7C6}.feature-c{background:#E7DFF4}.feature-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:#ffffff9c;font-size:1.4rem}.feature-kicker{font-size:.7rem;letter-spacing:.13em;font-weight:800;margin-top:1.1rem;opacity:.65}.feature-card h3{font-size:1.35rem;margin:.5rem 0}.feature-card p{font-size:.9rem;opacity:.8}.feature-card>b{margin-top:auto;font-size:.9rem}.feature-card>b span{font-size:1.1rem;margin-left:.3rem}
+.intro-bottom{margin:3rem 0 1rem;padding:2rem 2.2rem;border-radius:22px;background:#244F5A;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:1rem}.intro-bottom h2{margin-bottom:0}.intro-disclaimer{font-size:.78rem;color:var(--muted);text-align:center;margin:1.3rem auto}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:2rem}.hero-art{height:260px;margin-top:-.5rem}.feature-grid{grid-template-columns:1fr}.feature-card{min-height:220px}.intro-bottom{align-items:flex-start;flex-direction:column}}
+@media(max-width:520px){.hero{border-radius:18px;padding:1.4rem}.hero-art{transform:scale(.9);transform-origin:top center;margin-bottom:-1.5rem}.intro-stats{gap:.3rem;padding-inline:0}.intro-stats span{font-size:.72rem}.intro-bottom{padding:1.4rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header><a class="brand" href="#home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;margin-right:.35rem;color:var(--teal)"><path d="M3 21c0-9 5-16 18-17-1 12-8 17-15 15"/><path d="M3 21c4-6 8-9 12-11"/></svg>HomeWorth</a>
+<nav id="nav"><a href="#home">Home</a><a href="#predict">Predict</a><a href="#check">Fake price check</a><a href="#explore">Explore areas</a><a href="#library">Data &amp; libraries</a><a href="#faq">FAQ</a></nav>
+<span id="who" class="who"></span></header>
+<main>
+<section class="page" id="p-home">
+<div class="hero"><div class="hero-copy"><span class="eyebrow">BENGALURU REAL ESTATE • SMARTER DECISIONS</span>
+<h1>Find the <em>real worth</em><br>of your next home.</h1>
+<p>Buying a home is a big decision. HomeWorth helps you estimate a property's value, check a quoted price and explore how prices vary across Bengaluru.</p>
+<div class="hero-actions"><a class="hero-btn primary" href="#predict">Explore home prices <span>↗</span></a><a class="hero-btn secondary" href="#check">Check a quoted price</a></div>
+<div class="hero-note"><span class="pulse"></span> Data-led insights. Clearer home-buying decisions.</div>\n<div class="hero-note" style="margin-top:.55rem;font-size:.76rem;opacity:.88">Presentation demo: prices use a 4× illustrative adjustment; estimates are not verified market valuations.</div></div>
+<div class="hero-art" aria-label="Illustration of colorful homes"><div class="sun"></div><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div><div class="hill hill-back"></div><div class="hill hill-front"></div>
+<div class="house house-one"><div class="roof"></div><div class="building"><i></i><i></i><b></b></div></div><div class="house house-two"><div class="roof"></div><div class="building"><i></i><i></i><b></b></div></div><div class="house house-three"><div class="roof"></div><div class="building"><i></i><i></i><b></b></div></div>
+<div class="floating-note note-top">⌂ <span>Home, valued.</span></div><div class="floating-note note-bottom">₹ <span>Know before you buy</span></div></div></div>
+<div class="intro-stats"><div><strong id="stat-homes">14,000+</strong><span>Historical home records</span></div><div><strong>8</strong><span>Bengaluru area groups</span></div><div><strong>3</strong><span>Ways to explore value</span></div></div>
+<div class="intro-heading"><span class="eyebrow">YOUR PROPERTY TOOLKIT</span><h2>Make every square foot count.</h2><p class="muted">Start with what you want to know. Your next step is just one click away.</p></div>
+<div class="feature-grid">
+<a class="feature-card feature-a" href="#predict"><span class="feature-icon">⌂</span><span class="feature-kicker">01 / ESTIMATE</span><h3>What is this home worth?</h3><p>Enter the property details and get a model-based estimate with a comparison to similar homes.</p><b>Estimate a price <span>↗</span></b></a>
+<a class="feature-card feature-b" href="#check"><span class="feature-icon">✓</span><span class="feature-kicker">02 / VERIFY</span><h3>Does the price feel right?</h3><p>Compare a seller's quoted price with the estimate and see whether it looks fair or inflated.</p><b>Check a price <span>↗</span></b></a>
+<a class="feature-card feature-c" href="#explore"><span class="feature-icon">⌖</span><span class="feature-kicker">03 / DISCOVER</span><h3>Explore Bengaluru areas.</h3><p>Filter homes and compare average prices across the area's eight dataset groups.</p><b>Explore areas <span>↗</span></b></a></div>
+<div class="intro-bottom"><div><span class="eyebrow">BUILT ON DATA, MADE FOR PEOPLE</span><h2>A little more clarity.<br>A lot more confidence.</h2></div><a href="#library" class="hero-btn secondary">See the data &amp; model →</a></div>
+<p class="intro-disclaimer">HomeWorth provides an indicative estimate based on historical dataset patterns. It is not a certified property valuation or a substitute for an in-person inspection.</p>
+</section>
+
+<section class="page" id="p-predict"><h1>What should this house cost?</h1>
+<p class="muted">Describe the house and get an estimate based on 14,000+ past sales, along with the typical price of similar homes.</p>
+<div class="grid"><div class="card"><div id="f-pr"></div><p><button id="go-pr">Estimate price</button></p></div><div id="out-pr"><div class="empty">Fill in the details and select “Estimate price”.</div></div></div></section>
+
+<section class="page" id="p-check"><h1>Is the quoted price inflated?</h1>
+<p class="muted">Enter the price someone told you along with the house details. We show how far it sits above (or below) the model’s estimate.</p>
+<div class="grid"><div class="card"><div class="fields"><label class="full">Price you were told (₹)<input id="quote" type="number" min="1" value="9000000"></label></div><div id="f-ck" style="margin-top:.7rem"></div><p><button id="go-ck">Check this price</button></p></div><div id="out-ck"><div class="empty">Enter the quoted price and select “Check this price”.</div></div></div></section>
+
+<section class="page" id="p-explore"><h1>Explore areas</h1>
+<p class="muted">Average prices by area, from north to south. Filter by house type to see how each area changes. Areas are 8 latitude bands of the dataset, labelled with Bengaluru neighbourhood names.</p>
+<div class="card"><div class="fields" id="filters" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))"></div></div>
+<div id="out-ex" style="margin-top:1rem"></div></section>
+
+<section class="page" id="p-library"><h1>Data &amp; libraries</h1>
+<p class="muted">Explore the data behind HomeWorth’s predictions. Pick an attribute and see how it relates to price.</p>
+<div class="libs"><div><b>pandas</b><br><span class="muted">Cleans and organises the CSV</span></div><div><b>numpy</b><br><span class="muted">Does the maths behind the price model</span></div><div><b>seaborn</b><br><span class="muted">Draws statistical charts</span></div><div><b>matplotlib</b><br><span class="muted">Draws and saves the figures</span></div></div>
+<div class="card"><h3>Cleaning report</h3><table class="table" id="rep"></table></div>
+<div class="grid" style="margin-top:1.2rem"><div class="card"><h3>What affects price?</h3><p class="muted">Correlation with price. Select a row to plot it.</p><div id="corr"></div></div>
+<div class="card"><h3 id="sct"></h3><p id="sc-info" class="muted" style="min-height:3em"></p><canvas id="sc" width="600" height="380" style="width:100%"></canvas><label class="chk" style="padding-top:.5rem"><input type="checkbox" id="trend" checked>Show trend line</label></div></div>
+<div class="grid" style="margin-top:1.2rem"><div class="card"><h3>Price distribution</h3><p id="hinfo" class="muted" style="min-height:1.6em">Hover over a bar.</p><div class="hist" id="hist"></div></div>
+<div class="card"><h3>Average price by <select id="gb" style="width:auto;display:inline-block"></select></h3><div id="gbars"></div></div></div>
+<div class="card" style="margin-top:1.2rem"><h3>Model and pipeline charts</h3><div class="tabs" id="tabs"></div><img id="gimg" alt="Pipeline chart"><p id="mm" style="margin-top:.8rem"></p></div></section>
+
+<section class="page" id="p-faq"><h1>FAQ</h1><div class="card" id="faqs"></div></section>
+
+<section class="page" id="p-login"><h1>Sign in</h1><p class="muted">Signing in is optional. Every page works without it.</p>
+<div class="card" style="max-width:420px"><div class="fields"><label class="full">Name<input id="ln" autocomplete="name"></label><label class="full">Email<input id="le" type="email" autocomplete="email"></label><label class="full">Password<input id="lp" type="password" autocomplete="current-password"></label></div>
+<p id="lerr" style="color:var(--red)"></p><p><button id="lgo">Sign in</button> <a class="btn ghost" href="#predict" style="background:transparent;color:var(--teal);border:1px solid var(--teal)">Continue without signing in</a></p>
+<p class="muted" style="font-size:.85rem">This is a demo login for the project. Details stay in this browser only and are not checked by a server.</p></div></section>
+</main>
+<script>
+const D=__DATA__,M=D.model,R=D.rows,N=R.p.length;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const inr=v=>"₹"+Math.round(v).toLocaleString("en-IN");
+const short=v=>"₹"+(v/1e7).toFixed(2)+" crore";
+const med=a=>a.length?a[a.length>>1]:0;
+const opts=(a,sel)=>a.map(x=>`<option value="${x[0]}"${x[0]==sel?" selected":""}>${x[1]}</option>`).join("");
+const rng=(a,b)=>Array.from({length:b-a+1},(_,i)=>[a+i,a+i]);
+
+function form(p){return `<div class="fields">
+<label class="full">Area<select id="${p}area">${opts(D.areas.map((a,i)=>[i,a]),4)}</select></label>
+<label>Bedrooms<input id="${p}beds" type="number" min="1" max="10" value="3"></label>
+<label>Bathrooms<input id="${p}baths" type="number" min="0.5" max="8" step="0.25" value="2"></label>
+<label>Living area (sq ft)<input id="${p}sqft" type="number" min="300" max="14000" value="1900"></label>
+<label>Floors<select id="${p}floors">${opts([1,1.5,2,2.5,3,3.5].map(x=>[x,x]),1.5)}</select></label>
+<label>Condition (1 to 5)<select id="${p}cond">${opts(rng(1,5),3)}</select></label>
+<label>Build grade (4 to 13)<select id="${p}grade">${opts(rng(4,13),7)}</select></label>
+<label>Basement (sq ft, 0 if none)<input id="${p}base" type="number" min="0" max="5000" value="0"></label>
+<label>Year built<input id="${p}year" type="number" min="1900" max="2026" value="1975"></label>
+<label>Schools nearby<select id="${p}sch">${opts(rng(1,3),2)}</select></label>
+<label>Distance from airport (km)<input id="${p}air" type="number" min="50" max="80" value="65"></label>
+<label class="chk full"><input id="${p}reno" type="checkbox">Has been renovated</label></div>`}
+function read(p){const g=k=>+$("#"+p+k).value;return{area:g("area"),beds:g("beds"),baths:g("baths"),sqft:g("sqft"),floors:g("floors"),cond:g("cond"),grade:g("grade"),base:g("base"),year:g("year"),sch:g("sch"),air:g("air"),reno:$("#"+p+"reno").checked}}
+function predict(h){const v=[1,h.beds,h.baths,Math.log(h.sqft),h.floors,h.cond,h.grade,h.base/100,Math.max(0,2016-h.year),h.reno?1:0,h.sch,h.air];
+for(let i=1;i<8;i++)v.push(h.area===i?1:0);return Math.exp(v.reduce((s,x,i)=>s+x*M.coef[i],0))}
+function comps(h){let wide=false,o=[];const pick=any=>{o=[];for(let i=0;i<N;i++)if((any||R.a[i]===h.area)&&R.b[i]===h.beds&&Math.abs(R.s[i]/h.sqft-1)<.2)o.push(R.p[i])};
+pick(false);if(o.length<5){pick(true);wide=true}return{list:o.sort((a,b)=>a-b),wide}}
+function valid(h){return h.sqft>=300&&h.beds>=1&&h.baths>0}
+
+function runPredict(){const h=read("pr_");if(!valid(h)){$("#out-pr").innerHTML='<div class="empty">Enter at least 1 bedroom, 1 bathroom and a living area of 300 sq ft or more.</div>';return}
+const e=predict(h),lo=e*Math.exp(-M.sigma),hi=e*Math.exp(M.sigma),c=comps(h),st=D.area_stats[h.area];
+$("#out-pr").innerHTML=`<div class="card"><p class="muted" style="margin:0">Estimated price</p><div class="big">${short(e)}</div><p class="muted">${short(e)}. Most similar houses sell between ${short(lo)} and ${short(hi)}.</p>
+<div class="kv"><span>Price per sq ft</span><b>${inr(e/h.sqft)}</b></div>
+<div class="kv"><span>Average in ${D.areas[h.area]}</span><b>${short(st[1])}</b></div>
+<div class="kv"><span>Similar houses (${h.beds} bed, about ${Math.round(h.sqft)} sq ft${c.wide?", all areas":""})</span><b>${c.list.length?short(med(c.list))+" median of "+c.list.length:"none found"}</b></div></div>`}
+
+function runCheck(){const h=read("ck_"),q=+$("#quote").value;if(!valid(h)||!(q>0)){$("#out-ck").innerHTML='<div class="empty">Enter a quoted price above 0 and a valid house description.</div>';return}
+const e=predict(h),pct=(q/e-1)*100,c=comps(h),cm=med(c.list),pc=c.list.length?Math.round(c.list.filter(x=>x<q).length/c.list.length*100):null;
+let t,col,adv;
+if(pct<-15){t="Unusually low";col="var(--amber)";adv="Check for problems with the property or the paperwork before paying."}
+else if(pct<=10){t="Looks fair";col="var(--green)";adv="This is within the normal range for similar houses."}
+else if(pct<=25){t="Slightly high";col="var(--amber)";adv=`Negotiate. A reasonable offer is around ${short(e*1.05)}.`}
+else if(pct<=50){t="Overpriced";col="var(--red)";adv=`Ask for a justification. A reasonable offer is around ${short(e*1.05)}.`}
+else{t="Likely inflated";col="var(--red)";adv=`The price is far above anything comparable. A reasonable offer is around ${short(e*1.05)}.`}
+const mx=Math.max(q,e*1.6)*1.05,P=v=>Math.min(100,v/mx*100);
+$("#out-ck").innerHTML=`<div class="card"><p class="muted" style="margin:0">Quoted price vs estimate</p>
+<div class="big" style="color:${col}">${pct>=0?"+":""}${pct.toFixed(1)}%</div>
+<div class="verdict" style="--c:${col}"><b>${t}.</b> ${adv}</div>
+<div class="meter"><div class="zone" style="left:${P(e*.9)}%;width:${P(e*1.1)-P(e*.9)}%"></div>
+<div class="pin" style="left:${P(e)}%;background:var(--ink)"><span style="top:-1.4rem">Estimate ${short(e)}</span></div>
+<div class="pin" style="left:${P(q)}%;background:${col}"><span style="top:2.2rem;color:${col}">Quoted ${short(q)}</span></div></div>
+<div class="kv"><span>Model estimate</span><b>${short(e)}</b></div>
+<div class="kv"><span>${q>=e?"Extra you would pay":"Below estimate by"}</span><b>${short(Math.abs(q-e))}</b></div>
+<div class="kv"><span>Median of similar houses${c.wide?" (all areas)":""}</span><b>${c.list.length?short(cm):"none found"}</b></div>
+<div class="kv"><span>Cheaper than quoted price</span><b>${pc===null?"n/a":pc+"% of similar houses"}</b></div>
+<p class="muted" style="font-size:.85rem;margin-top:.7rem">The green band is the estimate ±10%. This is a guide, not a valuation. Inspect the house before you decide.</p></div>`}
+
+const F=[["beds","Bedrooms",[["","Any"],...rng(1,6),[7,"7+"]]],["baths","Min bathrooms",[["","Any"],[1,"1+"],[2,"2+"],[3,"3+"]]],["floors","Floors",[["","Any"],[1,1],[1.5,1.5],[2,2],[3,"3+"]]],
+["cond","Min condition",[["","Any"],[3,"3+"],[4,"4+"],[5,5]]],["grade","Build quality",[["","Any"],["lo","Basic (4 to 6)"],["mid","Standard (7 to 8)"],["hi","Premium (9 to 10)"],["lux","Luxury (11+)"]]],
+["base","Basement",[["","Any"],["y","With basement"],["n","No basement"]]],["reno","Renovated",[["","Any"],["y","Renovated"],["n","Not renovated"]]]];
+const GR={lo:[0,6],mid:[7,8],hi:[9,10],lux:[11,99]};
+function runExplore(){const v=Object.fromEntries(F.map(f=>[f[0],$("#x_"+f[0]).value])),S=D.areas.map(()=>[0,0]);let t=0,sum=0;
+for(let i=0;i<N;i++){if(v.beds&&(v.beds==7?R.b[i]<7:R.b[i]!=v.beds))continue;if(v.baths&&R.ba[i]<v.baths)continue;
+if(v.floors&&(v.floors==3?R.f[i]<3:R.f[i]!=v.floors))continue;if(v.cond&&R.c[i]<v.cond)continue;
+if(v.grade&&(R.g[i]<GR[v.grade][0]||R.g[i]>GR[v.grade][1]))continue;if(v.base&&(R.bs[i]>0)!=(v.base=="y"))continue;if(v.reno&&(R.r[i]==1)!=(v.reno=="y"))continue;
+S[R.a[i]][0]++;S[R.a[i]][1]+=R.p[i];t++;sum+=R.p[i]}
+if(!t){$("#out-ex").innerHTML='<div class="empty">No houses match these filters. Set one or more filters back to “Any”.</div>';return}
+const av=S.map(s=>s[0]?s[1]/s[0]:0),mx=Math.max(...av);
+$("#out-ex").innerHTML=`<div class="card"><p style="margin:0"><b>${t.toLocaleString("en-IN")}</b> houses match. Average price across Bengaluru: <b>${short(sum/t)}</b></p>`+
+D.areas.map((a,i)=>`<div class="arow"><div><b>${a}</b><small>${S[i][0]} houses</small></div><div class="bw">${S[i][0]?`<div class="bar" style="width:${av[i]/mx*100}%"></div>`:'<small class="muted">no matches</small>'}</div><div style="text-align:right"><b>${S[i][0]?short(av[i]):"n/a"}</b></div></div>`).join("")+"</div>"}
+
+const Q=[["How is the price estimated?","A linear regression model built with numpy on the logarithm of the price. It uses bedrooms, bathrooms, living area, floors, condition, grade, basement, age, renovation, schools, airport distance and the area. It was fitted on 80% of the cleaned data."],
+["How accurate is it?",()=>`On the 20% of houses it had not seen, R² was ${M.r2} and the average error was about ${M.mape}%. Treat it as a guide, not a valuation.`],
+["How does the fake price detector work?","It compares the price you were told with the model’s estimate for the same house and shows the percentage difference. Up to +10% is fair, +10% to +25% is slightly high, +25% to +50% is overpriced, and above +50% is likely inflated."],
+["Why are areas based on latitude?","The dataset has latitude and longitude but no area names. We split the latitudes into 8 equal-sized bands, north to south, and labelled them with Bengaluru neighbourhood names. The names are for illustration only."],
+["What does the build grade mean?","It is a quality score from 4 (basic) to 13 (luxury) that comes from the dataset. Most houses are 7 or 8."],
+["What happens to missing data?","A missing basement area means no basement, so it is set to 0. A missing renovation year means the house was not renovated. Duplicates and invalid rows, such as a 33-bedroom house, are removed."],
+["Do I need to log in?","No. The login page is optional and only stores your name in this browser."],
+["Which prices are shown?","Prices include the original demo conversion and an additional 4x presentation adjustment. This raises an example estimate of about ₹0.45 crore to about ₹1.80 crore for the same inputs. The multiplier is a project-demo assumption, not a measured inflation rate or verified Bengaluru market valuation. The underlying source data is not verified Bengaluru transaction data; area labels are illustrative."]];
+$("#faqs").innerHTML=Q.map(q=>`<details><summary>${q[0]}</summary><p>${typeof q[1]=="function"?q[1]():q[1]}</p></details>`).join("");
+
+$("#f-pr").innerHTML=form("pr_");$("#f-ck").innerHTML=form("ck_");
+$("#filters").innerHTML=F.map(f=>`<label>${f[1]}<select id="x_${f[0]}">${opts(f[2])}</select></label>`).join("");
+$$("#filters select").forEach(s=>s.onchange=runExplore);
+$("#go-pr").onclick=runPredict;$("#go-ck").onclick=runCheck;
+
+const r=D.report;$("#rep").innerHTML=[["Rows in the CSV",r.raw_rows],["Duplicates removed",r.duplicates_removed],["Invalid rows removed",r.invalid_removed],["Rows after cleaning",r.clean_rows],["Missing basement values set to 0",r.missing_basement],["Missing renovation years flagged as not renovated",r.missing_reno]].map(x=>`<tr><td>${x[0]}</td><td><b>${x[1].toLocaleString("en-IN")}</b></td></tr>`).join("");
+$("#mm").innerHTML=`<span class="tag">R² ${M.r2}</span> <span class="tag">Average error ${M.mape}%</span>`;
+
+
+const AT=[["s","Living area (sq ft)"],["g","Build grade"],["ba","Bathrooms"],["b","Bedrooms"],["f","Floors"],["c","Condition"],["bs","Basement area (sq ft)"],["y","Year built"]];
+function pear(x,y){const n=x.length;let sx=0,sy=0;for(let i=0;i<n;i++){sx+=x[i];sy+=y[i]}const mx=sx/n,my=sy/n;let a=0,b=0,c=0;for(let i=0;i<n;i++){const dx=x[i]-mx,dy=y[i]-my;a+=dx*dy;b+=dx*dx;c+=dy*dy}return{r:a/Math.sqrt(b*c),slope:a/b,mx,my}}
+const ST={};AT.forEach(a=>ST[a[0]]=pear(R[a[0]],R.p));let cur="s";
+function cssv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+function drawCorr(){$("#corr").innerHTML=[...AT].sort((a,b)=>Math.abs(ST[b[0]].r)-Math.abs(ST[a[0]].r)).map(a=>{const r=ST[a[0]].r;return`<button class="crow${a[0]==cur?" on":""}" data-k="${a[0]}"><span>${a[1].replace(/ \(.*/,"")}</span><span style="display:block;height:10px;border-radius:5px;background:var(${r<0?"--red":"--teal"});width:${Math.max(2,Math.abs(r)*100)}%"></span><b>${r.toFixed(2)}</b></button>`}).join("");
+$$(".crow").forEach(b=>b.onclick=()=>{cur=b.dataset.k;drawCorr();drawScatter()})}
+function drawScatter(){const a=AT.find(x=>x[0]==cur),s=ST[cur],xs=R[cur],cv=$("#sc"),g=cv.getContext("2d"),W=600,H=380,m=44,YM=2.5e7;
+const srt=[...xs].sort((p,q)=>p-q),x0=srt[0],x1=srt[Math.floor(srt.length*.995)],X=v=>m+(v-x0)/((x1-x0)||1)*(W-m-10),Y=v=>H-m+10-v/YM*(H-m-10);
+g.clearRect(0,0,W,H);g.font="12px sans-serif";g.fillStyle=cssv("--muted");g.strokeStyle=cssv("--line");
+for(let i=0;i<=5;i++){const v=YM/5*i;g.beginPath();g.moveTo(m,Y(v));g.lineTo(W-10,Y(v));g.stroke();g.fillText(short(v).replace(".00",""),2,Y(v)+4)}
+for(let i=0;i<=4;i++){const v=x0+(x1-x0)/4*i;g.fillText(Math.round(v*10)/10,X(v)-10,H-m+28)}
+g.fillText(a[1],W/2-50,H-4);g.fillStyle=cssv("--teal");g.globalAlpha=.3;
+const jit=(x1-x0)<14?(x1-x0)/40:0;for(let i=0;i<N;i+=4){if(R.p[i]>YM||xs[i]>x1)continue;g.beginPath();g.arc(X(xs[i]+((i*7)%11/10-.5)*jit),Y(R.p[i]),2.6,0,7);g.fill()}
+g.globalAlpha=1;if($("#trend").checked){g.strokeStyle=cssv("--amber");g.lineWidth=3;g.beginPath();g.moveTo(X(x0),Y(s.my+s.slope*(x0-s.mx)));g.lineTo(X(x1),Y(s.my+s.slope*(x1-s.mx)));g.stroke();g.lineWidth=1}
+const ar=Math.abs(s.r),w=ar>.6?"strong":ar>.3?"moderate":"weak";
+$("#sct").textContent=a[1]+" vs price";$("#sc-info").innerHTML=`Correlation <b>${s.r.toFixed(2)}</b>, a ${w} ${s.r<0?"negative":"positive"} link. On average, each extra unit changes the price by about <b>${inr(Math.abs(s.slope))}</b>${s.r<0?" less":""}. Prices above ₹2,50,00,000 are not shown.`}
+$("#trend").onchange=drawScatter;
+function drawHist(){const B=30,top=1.5e7,w=top/B,c=Array(B).fill(0);for(let i=0;i<N;i++)c[Math.min(B-1,Math.floor(R.p[i]/w))]++;const mx=Math.max(...c);
+$("#hist").innerHTML=c.map((v,i)=>`<i style="height:${v/mx*100}%" data-t="${short(i*w)} to ${i==B-1?"above":short((i+1)*w)}: ${v.toLocaleString("en-IN")} houses"></i>`).join("");
+$$("#hist i").forEach(e=>e.onmouseover=()=>$("#hinfo").textContent=e.dataset.t)}
+const GB=[["a","Area"],["b","Bedrooms"],["f","Floors"],["c","Condition"],["g","Build grade"]];
+function drawGB(){const k=$("#gb").value,S={};for(let i=0;i<N;i++){const v=R[k][i];(S[v]=S[v]||[0,0]);S[v][0]++;S[v][1]+=R.p[i]}
+const rows=Object.entries(S).filter(e=>e[1][0]>=10).map(e=>[+e[0],e[1][1]/e[1][0],e[1][0]]).sort((a,b)=>a[0]-b[0]),mx=Math.max(...rows.map(r=>r[1]));
+$("#gbars").innerHTML=rows.map(r=>`<div class="arow" style="grid-template-columns:110px 1fr 90px"><div><b>${k=="a"?D.areas[r[0]]:r[0]}</b><small>${r[2]} houses</small></div><div><div class="bar" style="width:${r[1]/mx*100}%"></div></div><b style="text-align:right">${short(r[1])}</b></div>`).join("")}
+$("#gb").innerHTML=opts(GB.map(g=>[g[0],g[1]]),"b");$("#gb").onchange=drawGB;
+const GL=[["hist","Distribution"],["heat","Heatmap (seaborn)"],["reg","Regression (seaborn)"],["box","Box plot (seaborn)"],["fit","Model check (matplotlib)"]];
+function gal(k){$("#gimg").src=D.imgs[k];$$(".tab").forEach(b=>b.classList.toggle("on",b.dataset.k==k))}
+$("#tabs").innerHTML=GL.map(g=>`<button class="tab" data-k="${g[0]}">${g[1]}</button>`).join("");$$(".tab").forEach(b=>b.onclick=()=>gal(b.dataset.k));gal("heat");
+function lib(){drawCorr();drawScatter();drawHist();drawGB()}
+function who(){let u=null;try{u=JSON.parse(store.get("hp_user"))}catch(e){}
+$("#who").innerHTML=u?`Hi, ${u.name.replace(/[<>&]/g,"")} <a href="#login" id="out">Sign out</a>`:'<a href="#login">Sign in</a>';
+const o=$("#out");if(o)o.onclick=()=>{store.del("hp_user");who()}}
+$("#lgo").onclick=()=>{const n=$("#ln").value.trim(),e=$("#le").value.trim(),p=$("#lp").value;
+if(!n||!/^\S+@\S+\.\S+$/.test(e)||p.length<4){$("#lerr").textContent="Enter your name, a valid email and a password of at least 4 characters.";return}
+store.set("hp_user",JSON.stringify({name:n,email:e}));$("#lerr").textContent="";who();location.hash="predict"};
+function route(){let n=location.hash.slice(1);if(!$("#p-"+n))n="home";
+$$(".page").forEach(p=>p.classList.toggle("on",p.id==="p-"+n));$$("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+n));
+if(n=="explore")runExplore();if(n=="library")lib();window.scrollTo(0,0)}
+addEventListener("hashchange",route);who();route();runPredict();$("#stat-homes").textContent=N.toLocaleString("en-IN")+"+";
+</script></body></html>
